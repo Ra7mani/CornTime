@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie.title }} — CornTime{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+    <div class="page-header" style="margin-bottom:1.5rem;">
+      <div class="section-label"><span class="label-bar"></span>{{ movie.genre.name }}</div>
+      <h1 class="page-header-title">{{ movie.title }}</h1>
+    </div>
+
+    <div class="movie-detail-grid" style="display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:2rem;align-items:start;">
+      <div>
+        <img src="{{ movie.posterUrl ?: 'https://via.placeholder.com/320x480/1a0000/E50914?text=' ~ movie.title|url_encode }}" alt="{{ movie.title }}" style="width:100%;border-radius:1rem;object-fit:cover;"/>
+      </div>
+      <div>
+        <div class="card-meta-row" style="margin-bottom:1rem;">
+          <span class="card-genre">{{ movie.duration }} min</span>
+          {% if movie.rating is not null %}<span class="card-star">★ {{ movie.rating }}</span>{% endif %}
+          {% if movie.badge %}<span class="card-badge badge-hot">{{ movie.badge }}</span>{% endif %}
+        </div>
+        <p style="max-width:65ch;line-height:1.7;">{{ movie.synopsis ?: 'Synopsis non disponible.' }}</p>
+
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          {% set firstShowtime = showtimes|first %}
+          {% if firstShowtime %}
+            <a href="{{ path('app_reservation', {'movieId': movie.id, 'showtimeId': firstShowtime.id}) }}" class="btn-primary">Réserver</a>
+          {% else %}
+            <a href="{{ path('app_reservation', {'movieId': movie.id}) }}" class="btn-primary">Réserver</a>
+          {% endif %}
+          <a href="{{ path('app_movie_list') }}" class="btn-trailer">Retour au catalogue</a>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <h2 class="section-title" style="font-size:2rem;margin-bottom:1rem;">Séances à venir</h2>
+          <div class="movies-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+            {% for showtime in showtimes %}
+              <div class="movie-card" style="padding:1rem;display:block;cursor:default;">
+                <h3 class="card-title-sm" style="margin-bottom:.5rem;">{{ showtime.startTime|date('D d/m H:i') }}</h3>
+                <div class="card-meta-row">
+                  <span class="card-genre">{{ showtime.hall.name }}</span>
+                  <span class="card-star">{{ showtime.price|number_format(2, ',', ' ') }} €</span>
+                </div>
+                <a href="{{ path('app_reservation', {'movieId': movie.id, 'showtimeId': showtime.id}) }}" class="btn-primary" style="margin-top:1rem;display:inline-flex;">Choisir</a>
+              </div>
+            {% else %}
+              <p>Aucune séance à venir pour ce film.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

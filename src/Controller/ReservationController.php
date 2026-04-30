@@ -2,6 +2,10 @@
 
 namespace App\Controller;
 
+use App\Entity\Movie;
+use App\Entity\Showtime;
+use App\Repository\MovieRepository;
+use App\Repository\ShowtimeRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -10,17 +14,43 @@ use Symfony\Component\Routing\Attribute\Route;
 class ReservationController extends AbstractController
 {
     #[Route('/reservation', name: 'app_reservation')]
-    public function seatSelection(): Response
+    public function seatSelection(Request $request, MovieRepository $movieRepository, ShowtimeRepository $showtimeRepository): Response
     {
+        $movieId = $request->query->getInt('movieId');
+        $showtimeId = $request->query->getInt('showtimeId');
+
+        $movie = $movieId > 0 ? $movieRepository->find($movieId) : $movieRepository->findFeatured(1)[0] ?? null;
+        $showtime = $showtimeId > 0 ? $showtimeRepository->find($showtimeId) : null;
+
+        if ($movie instanceof Movie && $showtime === null) {
+            $showtimes = $showtimeRepository->findUpcomingByMovie($movie, 1);
+            $showtime = $showtimes[0] ?? null;
+        }
+
+        if (!$movie instanceof Movie) {
+            throw $this->createNotFoundException('Film introuvable.');
+        }
+
+        if (!$showtime instanceof Showtime) {
+            $showtime = $showtimeRepository->findOneBy([], ['startTime' => 'ASC']);
+        }
+
+        if (!$showtime instanceof Showtime) {
+            throw $this->createNotFoundException('Séance introuvable.');
+        }
+
+        $availableSeats = $showtimeRepository->findAvailableSeats($showtime);
+
         return $this->render('reservation/seat_selection.html.twig', [
-            // TODO: brancher Movie + Showtime + disponibilité des sièges
+            'movie' => $movie,
+            'showtime' => $showtime,
+            'availableSeats' => $availableSeats,
         ]);
     }
 
     #[Route('/reservation/confirm', name: 'app_reservation_confirm')]
     public function confirm(): Response
     {
-        // TODO: créer template confirm.html.twig
         return $this->render('reservation/confirm.html.twig');
     }
 
