@@ -1,0 +1,302 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservation — CornTime{% endblock %}
+
+{% block body_class %} class="reservation-page"{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ asset('assets/css/reservation.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{# PROGRESS STEPS #}
+<div class="steps-bar">
+  <div class="container steps-inner">
+    <div class="step step--done"><span class="step-num">✓</span><span class="step-label">Film</span></div>
+    <div class="step-line"></div>
+    <div class="step step--active"><span class="step-num">02</span><span class="step-label">Sièges</span></div>
+    <div class="step-line"></div>
+    <div class="step"><span class="step-num">03</span><span class="step-label">Paiement</span></div>
+    <div class="step-line"></div>
+    <div class="step"><span class="step-num">04</span><span class="step-label">Confirmation</span></div>
+  </div>
+</div>
+
+{# MAIN RESERVATION LAYOUT #}
+<div class="resa-layout">
+
+  {# LEFT: Film Info Panel #}
+  <aside class="film-panel">
+    <div class="film-panel-inner">
+      <div class="film-poster-wrap">
+        <img src="https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg"
+             alt="Dune: Part Two" class="film-poster-img" id="filmPoster"
+             onerror="this.src='https://via.placeholder.com/250x375/1a0000/E50914?text=DUNE'"/>
+        <div class="film-poster-shine"></div>
+      </div>
+
+      <div class="film-details">
+        <div class="film-badge-row">
+          <span class="f-badge">IMAX</span>
+          <span class="f-badge">4DX</span>
+          <span class="f-badge f-badge--pg">PG-13</span>
+        </div>
+        <h2 class="film-title-panel" id="filmTitle">Dune: Part Two</h2>
+        <div class="film-meta-list">
+          <div class="fml-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E50914" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>2h 46min</span>
+          </div>
+          <div class="fml-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E50914" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <span>8.6 / 10 IMDb</span>
+          </div>
+          <div class="fml-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E50914" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Denis Villeneuve</span>
+          </div>
+          <div class="fml-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E50914" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Aujourd'hui · <strong id="selectedTime">20:00</strong></span>
+          </div>
+        </div>
+
+        {# Date picker #}
+        <div class="date-picker">
+          <p class="picker-label">Date</p>
+          <div class="dates-row">
+            <button class="date-chip" onclick="selectDate(this, 'Lun 28')">Lun<br><strong>28</strong></button>
+            <button class="date-chip" onclick="selectDate(this, 'Mar 29')">Mar<br><strong>29</strong></button>
+            <button class="date-chip active" onclick="selectDate(this, 'Mer 30')">Mer<br><strong>30</strong></button>
+            <button class="date-chip" onclick="selectDate(this, 'Jeu 31')">Jeu<br><strong>31</strong></button>
+            <button class="date-chip" onclick="selectDate(this, 'Ven 1')">Ven<br><strong>01</strong></button>
+          </div>
+        </div>
+
+        {# Showtime picker #}
+        <div class="showtime-picker">
+          <p class="picker-label">Séance</p>
+          <div class="times-row">
+            <button class="time-btn" onclick="selectTime(this, '14:00')">14:00</button>
+            <button class="time-btn" onclick="selectTime(this, '17:30')">17:30</button>
+            <button class="time-btn active" onclick="selectTime(this, '20:00')">20:00</button>
+            <button class="time-btn" onclick="selectTime(this, '22:30')">22:30</button>
+          </div>
+        </div>
+
+        {# Ticket summary #}
+        <div class="ticket-summary">
+          <p class="picker-label">Résumé</p>
+          <div class="summary-rows">
+            <div class="sum-row"><span>Sièges sélectionnés</span><span id="seatCount">0</span></div>
+            <div class="sum-row"><span>Prix unitaire</span><span>12,50 €</span></div>
+            <div class="sum-row sum-total"><span>Total</span><span id="totalPrice">0,00 €</span></div>
+          </div>
+          <div class="selected-seats-tags" id="selectedSeatsDisplay"></div>
+          <button class="btn-confirm" id="confirmBtn" onclick="goToPayment()" disabled>
+            Confirmer la réservation
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  {# RIGHT: Cinema Hall #}
+  <main class="hall-panel">
+    <div class="hall-inner">
+
+      {# Screen #}
+      <div class="screen-wrap">
+        <div class="screen-curve">
+          <div class="screen-surface"></div>
+          <div class="screen-glow"></div>
+        </div>
+        <span class="screen-label">ÉCRAN</span>
+      </div>
+
+      {# Legend #}
+      <div class="seat-legend">
+        <div class="legend-item"><div class="seat-demo seat-demo--avail"></div><span>Disponible</span></div>
+        <div class="legend-item"><div class="seat-demo seat-demo--selected"></div><span>Sélectionné</span></div>
+        <div class="legend-item"><div class="seat-demo seat-demo--taken"></div><span>Occupé</span></div>
+        <div class="legend-item"><div class="seat-demo seat-demo--vip"></div><span>VIP</span></div>
+      </div>
+
+      {# Seat Map #}
+      <div class="seat-map" id="seatMap">
+        {# Rows generated by JS #}
+      </div>
+    </div>
+  </main>
+</div>
+
+{# PAYMENT MODAL #}
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-box modal-box--payment">
+    <button type="button" class="modal-close" id="paymentModalCloseBtn" onclick="closePayment()">✕</button>
+    <h2 class="modal-title">Finaliser la réservation</h2>
+    <div class="payment-film-info">
+      <img src="https://image.tmdb.org/t/p/w185/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg" alt="Dune" class="payment-poster"/>
+      <div>
+        <strong>Dune: Part Two</strong>
+        <p id="paymentInfo">0 place · 0,00 €</p>
+        <p id="paymentSeats" style="font-size:0.8rem;color:#E50914;margin-top:0.25rem;"></p>
+      </div>
+    </div>
+    
+    {# Formulaire de paiement — envoi vers le contrôleur Symfony #}
+    <form id="paymentForm" method="POST" action="{{ path('app_reservation_pay') }}" class="payment-form" novalidate>
+      <div class="form-group">
+        <label for="fullName">Nom complet</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Jean Dupont" required autocomplete="name"/>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="jean@email.com" required autocomplete="email"/>
+      </div>
+      
+      <div class="form-group">
+        <label for="cardNumber">Numéro de carte</label>
+        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required autocomplete="cc-number"/>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiry">Expiration</label>
+          <input type="text" id="expiry" name="expiry" placeholder="MM/AA" maxlength="5" required autocomplete="cc-exp"/>
+        </div>
+        <div class="form-group">
+          <label for="cvv">CVV</label>
+          <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3" required autocomplete="cc-csc"/>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn-pay">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Payer maintenant
+      </button>
+    </form>
+  </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+{# ── SEAT CONFIGURATION ── #}
+const ROWS = ['J','I','H','G','F','E','D','C','B','A'];
+const COLS = 14;
+const VIP_ROWS = ['D','C','B'];
+const TAKEN_SEATS = new Set([
+  'J-3','J-4','J-10','J-11',
+  'I-2','I-5','I-8','I-12',
+  'H-1','H-6','H-7','H-13',
+  'G-3','G-4','G-9','G-10',
+  'F-2','F-5','F-6','F-11','F-12',
+  'E-1','E-7','E-8','E-14',
+  'D-2','D-3','D-8','D-12',
+  'C-1','C-5','C-9','C-13',
+  'B-3','B-7','B-10',
+  'A-2','A-6','A-11','A-12'
+]);
+let selectedSeats = new Set();
+const PRICE = 12.50;
+
+function buildSeatMap() {
+  const map = document.getElementById('seatMap');
+  map.innerHTML = '';
+  ROWS.forEach(row => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'seat-row';
+
+    const labelL = document.createElement('span');
+    labelL.className = 'row-label';
+    labelL.textContent = row;
+    rowEl.appendChild(labelL);
+
+    const seatsWrap = document.createElement('div');
+    seatsWrap.className = 'seats-wrap';
+    for (let c = 1; c <= COLS; c++) {
+      const id = `${row}-${c}`;
+      const seat = document.createElement('div');
+      seat.className = 'seat';
+      seat.dataset.id = id;
+      if (c === 7 || c === 8) { seat.classList.add('seat--gap'); continue; }
+      if (TAKEN_SEATS.has(id)) {
+        seat.classList.add('seat--taken');
+      } else {
+        if (VIP_ROWS.includes(row)) seat.classList.add('seat--vip');
+        seat.addEventListener('click', () => toggleSeat(seat, id));
+      }
+      seatsWrap.appendChild(seat);
+    }
+    rowEl.appendChild(seatsWrap);
+
+    const labelR = document.createElement('span');
+    labelR.className = 'row-label';
+    labelR.textContent = row;
+    rowEl.appendChild(labelR);
+
+    map.appendChild(rowEl);
+  });
+}
+
+function toggleSeat(el, id) {
+  if (el.classList.contains('seat--taken')) return;
+  if (selectedSeats.has(id)) {
+    selectedSeats.delete(id);
+    el.classList.remove('seat--selected');
+  } else {
+    selectedSeats.add(id);
+    el.classList.add('seat--selected');
+  }
+  updateSummary();
+}
+
+function updateSummary() {
+  const count = selectedSeats.size;
+  const total = (count * PRICE).toFixed(2).replace('.', ',');
+  document.getElementById('seatCount').textContent = count;
+  document.getElementById('totalPrice').textContent = total + ' €';
+  const tags = document.getElementById('selectedSeatsDisplay');
+  tags.innerHTML = [...selectedSeats].map(s => `<span class="seat-tag">${s}</span>`).join('');
+  document.getElementById('confirmBtn').disabled = count === 0;
+}
+
+function selectDate(el, label) {
+  document.querySelectorAll('.date-chip').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectTime(el, time) {
+  document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('selectedTime').textContent = time;
+}
+
+function goToPayment() {
+  if (selectedSeats.size === 0) return;
+  const count = selectedSeats.size;
+  const total = (count * PRICE).toFixed(2);
+  document.getElementById('paymentInfo').textContent = `${count} place${count > 1 ? 's' : ''} · ${total.replace('.', ',')} €`;
+  document.getElementById('paymentSeats').textContent = [...selectedSeats].join(', ');
+  document.getElementById('paymentModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePayment() {
+  document.getElementById('paymentModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+{# Initialize on page load #}
+buildSeatMap();
+document.getElementById('paymentModal').addEventListener('click', function(e) {
+  if (e.target === this) closePayment();
+});
+</script>
+{% endblock %}

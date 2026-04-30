@@ -1,0 +1,193 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CornTime — Vivez le Cinéma{% endblock %}
+
+{% block content %}
+
+{# ════════════════════════════════════════════════
+   HERO SECTION
+════════════════════════════════════════════════ #}
+<section class="hero">
+  <div class="hero-cinema-bg">
+    <img src="https://image.tmdb.org/t/p/original/tmU7GeKVzu67d3JRh5nkYrXZivE.jpg"
+         alt="Film Principal" class="hero-bg-img" onerror="this.style.display='none'"/>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span> À L'AFFICHE MAINTENANT
+      </div>
+      <h1 class="hero-title">DUNE<br><span class="hero-title-sub">PART TWO</span></h1>
+      <div class="hero-badges">
+        <span class="badge">IMAX</span>
+        <span class="badge">4DX</span>
+        <span class="badge badge-outline">2h 46min</span>
+        <span class="badge badge-outline">Sci-Fi · Épique</span>
+        <span class="badge-rating">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#E50914"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          8.6 / 10
+        </span>
+      </div>
+      <p class="hero-synopsis">Paul Atreides s'unit aux Fremen pour mener une guerre de vengeance contre ceux qui ont tué sa famille sur Arrakis — une planète dont dépend l'univers.</p>
+      <div class="hero-ctas">
+        <a href="{{ path('app_reservation') }}" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+          Réserver ma place
+        </a>
+        <button class="btn-trailer" onclick="openTrailer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Bande-annonce
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-poster-wrap">
+      <div class="hero-poster-card">
+        <img src="https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg"
+             alt="Dune Part Two" class="hero-poster-img"
+             onerror="this.src='https://via.placeholder.com/300x450/1a0000/E50914?text=DUNE'"/>
+        <div class="poster-shine"></div>
+      </div>
+    </div>
+  </div>
+
+  {# Scroll hint #}
+  <div class="hero-scroll">
+    <div class="scroll-wheel"></div>
+    <span>Découvrir</span>
+  </div>
+</section>
+
+{# Trailer Modal #}
+<div class="modal-overlay" id="trailerModal" onclick="closeTrailer()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeTrailer()">✕</button>
+    <div class="modal-video-placeholder">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="#E50914"><path d="M8 5v14l11-7z"/></svg>
+      <p>Bande-annonce<br><strong>DUNE: PART TWO</strong></p>
+    </div>
+  </div>
+</div>
+
+{# ════════════════════════════════════════════════
+   POPULAR FILMS SECTION
+════════════════════════════════════════════════ #}
+<section class="section" id="films">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label"><span class="label-bar"></span>Cette semaine</div>
+      <h2 class="section-title">Films Populaires</h2>
+      <a href="{{ path('app_movie_list') }}" class="link-all">Tout voir <span>→</span></a>
+    </div>
+
+    {# Movies Grid - TODO: brancher entities Movie #}
+    <div class="movies-grid">
+
+      <a href="{{ path('app_reservation') }}" class="movie-card">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"
+               alt="Oppenheimer" class="card-img"
+               onerror="this.src='https://via.placeholder.com/220x330/1a0500/E50914?text=OPPENHEIMER'"/>
+          <div class="card-overlay">
+            <div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="card-overlay-info">
+              <span class="card-genre-tag">Drame · Histoire</span>
+              <div class="card-btn">Réserver</div>
+            </div>
+          </div>
+          <span class="card-badge badge-hot">TOP</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title-sm">Oppenheimer</h3>
+          <div class="card-meta-row">
+            <span class="card-genre">3h 2min</span>
+            <span class="card-star">★ 8.4</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/2cxhvwyEwRlysAmRH4iodkvo0z5.jpg"
+               alt="Gladiator II" class="card-img"
+               onerror="this.src='https://via.placeholder.com/220x330/1a1000/E50914?text=GLADIATOR+II'"/>
+          <div class="card-overlay">
+            <div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="card-overlay-info">
+              <span class="card-genre-tag">Action · Épique</span>
+              <div class="card-btn">Réserver</div>
+            </div>
+          </div>
+          <span class="card-badge badge-new">NOUVEAU</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title-sm">Gladiator II</h3>
+          <div class="card-meta-row">
+            <span class="card-genre">2h 28min</span>
+            <span class="card-star">★ 7.2</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card">
+        <div class="card-img-wrap">
+          <img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/5b/c5/36/5bc536e33f4e5417218402da054640eb2b3c47e6.jpg?rule=ad-large"
+               alt="Wicked" class="card-img"
+               onerror="this.src='https://via.placeholder.com/220x330/0a0a1a/E50914?text=WICKED'"/>
+          <div class="card-overlay">
+            <div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="card-overlay-info">
+              <span class="card-genre-tag">Musical · Fantasy</span>
+              <div class="card-btn">Réserver</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title-sm">Wicked</h3>
+          <div class="card-meta-row">
+            <span class="card-genre">2h 40min</span>
+            <span class="card-star">★ 7.9</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg"
+               alt="The Batman" class="card-img"
+               onerror="this.src='https://via.placeholder.com/220x330/050510/E50914?text=THE+BATMAN'"/>
+          <div class="card-overlay">
+            <div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+            <div class="card-overlay-info">
+              <span class="card-genre-tag">Action · Crime</span>
+              <div class="card-btn">Réserver</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title-sm">The Batman</h3>
+          <div class="card-meta-row">
+            <span class="card-genre">2h 56min</span>
+            <span class="card-star">★ 7.7</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+{# Trailer Script #}
+<script>
+  function openTrailer() {
+    document.getElementById('trailerModal').style.display = 'flex';
+  }
+  function closeTrailer() {
+    document.getElementById('trailerModal').style.display = 'none';
+  }
+  document.getElementById('trailerModal').style.display = 'none';
+</script>
+
+{% endblock %}

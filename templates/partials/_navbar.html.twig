@@ -1,0 +1,25 @@
+{# ════════════════════════════════════════════════
+   NAVBAR PARTIAL
+   ════════════════════════════════════════════════ #}
+<nav class="navbar" id="navbar">
+  <a href="{{ path('home') }}" class="nav-logo">
+    <img src="{{ asset('assets/images/logo.png') }}" alt="CornTime" class="logo-img"/>
+    <span class="logo-wordmark">Corn<span class="logo-red">Time</span></span>
+  </a>
+
+  <input type="checkbox" id="burger-toggle" class="burger-toggle"/>
+  <label for="burger-toggle" class="burger-btn">
+    <span></span><span></span><span></span>
+  </label>
+
+  <ul class="nav-links">
+    <li><a href="{{ path('home') }}" class="nav-link{% if app.request.attributes.get('_route') == 'home' %} active{% endif %}">Accueil</a></li>
+    <li><a href="{{ path('app_movie_list') }}" class="nav-link{% if app.request.attributes.get('_route') == 'app_movie_list' %} active{% endif %}">Films</a></li>
+    <li><a href="{{ path('app_reservation') }}" class="nav-link{% if app.request.attributes.get('_route') == 'app_reservation' %} active{% endif %}">Réservation</a></li>
+    <li><a href="{{ path('app_contact') }}" class="nav-link{% if app.request.attributes.get('_route') == 'app_contact' %} active{% endif %}">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="{{ path('app_reservation') }}" class="btn-nav-cta">Réserver</a>
+  </div>
+</nav>

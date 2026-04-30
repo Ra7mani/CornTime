@@ -1,0 +1,57 @@
+{# ════════════════════════════════════════════════
+   FOOTER PARTIAL
+   ════════════════════════════════════════════════ #}
+<footer class="footer">
+  <div class="container footer-grid">
+    
+    {# Footer Brand #}
+    <div class="footer-brand">
+      <a href="{{ path('home') }}" class="nav-logo">
+        <img src="{{ asset('assets/images/logo.png') }}" alt="CornTime" class="logo-img logo-img--sm"/>
+        <span class="logo-wordmark">Corn<span class="logo-red">Time</span></span>
+      </a>
+      <p class="footer-desc">Vivez le cinéma autrement.</p>
+    </div>
+
+    {# Navigation Links #}
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="{{ path('home') }}">Accueil</a></li>
+        <li><a href="{{ path('app_movie_list') }}">Films</a></li>
+        <li><a href="{{ path('app_reservation') }}">Réservation</a></li>
+        <li><a href="{{ path('app_contact') }}">Contact</a></li>
+      </ul>
+    </div>
+
+    {# Experiences #}
+    <div class="footer-col">
+      <h4>Expériences</h4>
+      <ul>
+        <li><a href="#">IMAX</a></li>
+        <li><a href="#">4DX</a></li>
+        <li><a href="#">Dolby Atmos</a></li>
+      </ul>
+    </div>
+
+    {# Contact Info #}
+    <div class="footer-col footer-newsletter">
+      <h4>Contact</h4>
+      <p>📍 Sousse, Tunisia</p>
+      <p>📞 +216 91 276 110</p>
+      <p>✉️ ServiceClient@corntime.tn</p>
+    </div>
+
+  </div>
+
+  {# Footer Bottom #}
+  <div class="footer-bottom">
+    <span>© 2025 CornTime — Tous droits réservés</span>
+    <div class="footer-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Confidentialité</a>
+      <a href="#"></a>
+
+    </div>
+  </div>
+</footer>

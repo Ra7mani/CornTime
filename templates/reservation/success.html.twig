@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservation confirmée — CornTime{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ asset('assets/css/reservation.css') }}">
+  <style>
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, .88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .success-overlay .modal-box {
+      transform: translateY(0);
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+
+<div class="success-overlay">
+  <div class="modal-box modal-box--success">
+
+    <div class="success-icon">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="#E50914">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <h2>Réservation confirmée !</h2>
+
+    {% for message in app.flashes('success') %}
+      <p>{{ message }}</p>
+    {% else %}
+      <p>Votre billet vous a été envoyé par email. Profitez du film !</p>
+    {% endfor %}
+
+    <div class="ticket-visual">
+      <div class="ticket-left">
+        <img src="{{ asset('assets/images/logo.png') }}" alt="CornTime" style="width:40px;height:40px;object-fit:contain;"/>
+        <div>
+          <strong>DUNE: PART TWO</strong>
+          <p>Salle 4 · IMAX</p>
+        </div>
+      </div>
+      <div class="ticket-divider"></div>
+      <div class="ticket-right">
+        <div class="qr-placeholder">
+          <div class="qr-inner">QR</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="{{ path('home') }}" class="btn-primary" style="margin-top:1.75rem;display:inline-flex;align-items:center;gap:.5rem;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Retour à l'accueil
+    </a>
+
+  </div>
+</div>
+
+{% endblock %}

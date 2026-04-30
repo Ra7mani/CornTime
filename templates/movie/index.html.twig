@@ -1,0 +1,132 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Films — CornTime{% endblock %}
+
+{% block content %}
+
+{# PAGE HEADER #}
+<div class="page-header">
+  <div class="container">
+    <div class="section-label"><span class="label-bar"></span>Catalogue</div>
+    <h1 class="page-header-title">Tous les Films</h1>
+  </div>
+</div>
+
+{# FILTERS #}
+<div class="filters-bar">
+  <div class="container filters-inner">
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="action">Action</button>
+      <button class="filter-btn" data-filter="drama">Drame</button>
+      <button class="filter-btn" data-filter="scifi">Sci-Fi</button>
+      <button class="filter-btn" data-filter="horror">Horreur</button>
+      <button class="filter-btn" data-filter="comedy">Comédie</button>
+    </div>
+    <div class="filter-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Rechercher un film..." id="searchInput" oninput="filterMovies()"/>
+    </div>
+  </div>
+</div>
+
+{# FILMS GRID - TODO: brancher Movie entity #}
+<section class="section section-dark" style="padding-top:2rem;">
+  <div class="container">
+    <div class="movies-grid movies-grid--catalog" id="moviesGrid">
+
+      <a href="{{ path('app_reservation') }}" class="movie-card" data-genre="scifi action">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg" alt="Dune" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/1a0000/E50914?text=DUNE'"/>
+          <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">Sci-Fi · Action</span><div class="card-btn">Réserver</div></div></div>
+          <span class="card-badge badge-new">IMAX</span>
+        </div>
+        <div class="card-body"><h3 class="card-title-sm">Dune: Part Two</h3><div class="card-meta-row"><span class="card-genre">2h 46min</span><span class="card-star">★ 8.6</span></div></div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card" data-genre="drama">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Oppenheimer" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/1a0500/E50914?text=OPPENHEIMER'"/>
+          <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">Drame · Histoire</span><div class="card-btn">Réserver</div></div></div>
+          <span class="card-badge badge-hot">TOP</span>
+        </div>
+        <div class="card-body"><h3 class="card-title-sm">Oppenheimer</h3><div class="card-meta-row"><span class="card-genre">3h 2min</span><span class="card-star">★ 8.4</span></div></div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card" data-genre="action">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/2cxhvwyEwRlysAmRH4iodkvo0z5.jpg" alt="Gladiator II" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/1a1000/E50914?text=GLADIATOR'"/>
+          <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">Action · Épique</span><div class="card-btn">Réserver</div></div></div>
+          <span class="card-badge badge-new">NOUVEAU</span>
+        </div>
+        <div class="card-body"><h3 class="card-title-sm">Gladiator II</h3><div class="card-meta-row"><span class="card-genre">2h 28min</span><span class="card-star">★ 7.2</span></div></div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card" data-genre="comedy">
+        <div class="card-img-wrap">
+          <img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/5b/c5/36/5bc536e33f4e5417218402da054640eb2b3c47e6.jpg?rule=ad-large" alt="Wicked" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/0a0a1a/E50914?text=WICKED'"/>
+          <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">Musical · Fantasy</span><div class="card-btn">Réserver</div></div></div>
+        </div>
+        <div class="card-body"><h3 class="card-title-sm">Wicked</h3><div class="card-meta-row"><span class="card-genre">2h 40min</span><span class="card-star">★ 7.9</span></div></div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card" data-genre="action">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg" alt="The Batman" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/050510/E50914?text=THE+BATMAN'"/>
+          <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">Action · Crime</span><div class="card-btn">Réserver</div></div></div>
+        </div>
+        <div class="card-body"><h3 class="card-title-sm">The Batman</h3><div class="card-meta-row"><span class="card-genre">2h 56min</span><span class="card-star">★ 7.7</span></div></div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card" data-genre="horror scifi">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Film" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/1a0500/E50914?text=HORROR'"/>
+          <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">Horreur · Sci-Fi</span><div class="card-btn">Réserver</div></div></div>
+        </div>
+        <div class="card-body"><h3 class="card-title-sm">Alien: Covenant</h3><div class="card-meta-row"><span class="card-genre">2h 12min</span><span class="card-star">★ 6.8</span></div></div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card" data-genre="drama">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/2cxhvwyEwRlysAmRH4iodkvo0z5.jpg" alt="Film" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/1a0500/E50914?text=DRAME'"/>
+          <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">Thriller · Drame</span><div class="card-btn">Réserver</div></div></div>
+        </div>
+        <div class="card-body"><h3 class="card-title-sm">Killers of the Flower Moon</h3><div class="card-meta-row"><span class="card-genre">3h 26min</span><span class="card-star">★ 8.0</span></div></div>
+      </a>
+
+      <a href="{{ path('app_reservation') }}" class="movie-card" data-genre="scifi">
+        <div class="card-img-wrap">
+          <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Film" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/1a0500/E50914?text=SCIFI'"/>
+          <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">Sci-Fi · Drame</span><div class="card-btn">Réserver</div></div></div>
+        </div>
+        <div class="card-body"><h3 class="card-title-sm">Interstellar</h3><div class="card-meta-row"><span class="card-genre">2h 49min</span><span class="card-star">★ 8.7</span></div></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+{# Filter Script #}
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterMovies();
+    });
+  });
+
+  function filterMovies() {
+    const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.movie-card').forEach(card => {
+      const genre = card.dataset.genre || '';
+      const title = card.querySelector('.card-title-sm')?.textContent.toLowerCase() || '';
+      const matchFilter = activeFilter === 'all' || genre.includes(activeFilter);
+      const matchSearch = !search || title.includes(search);
+      card.style.display = (matchFilter && matchSearch) ? '' : 'none';
+    });
+  }
+</script>
+
+{% endblock %}
