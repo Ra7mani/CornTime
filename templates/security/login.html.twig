@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion — CornTime{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:4rem;">
+  <div class="container" style="max-width:520px;">
+    <div class="modal-box modal-box--success" style="margin:0 auto;">
+      <div class="section-label"><span class="label-bar"></span>Connexion</div>
+      <h1 class="section-title" style="margin-bottom:1rem;">Accédez à votre compte</h1>
+
+      {% if error %}
+        <div class="flash flash-error" style="margin-bottom:1rem;">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+      {% endif %}
+
+      <form method="post" class="payment-form" style="margin-top:1.5rem;">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="_username" value="{{ last_username }}" placeholder="test@corntime.fr" required autofocus autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" name="_password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <div class="form-group" style="display:flex;align-items:center;gap:.75rem;justify-content:space-between;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;">
+            <input type="checkbox" name="_remember_me">
+            Se souvenir de moi
+          </label>
+          <a href="{{ path('app_movie_list') }}" style="color:var(--accent-red);text-decoration:none;">Continuer sans se connecter</a>
+        </div>
+
+        <button type="submit" class="btn-pay">Se connecter</button>
+      </form>
+
+      <p style="margin-top:1.5rem;opacity:.8;">Compte de test: test@corntime.fr / Test1234!</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

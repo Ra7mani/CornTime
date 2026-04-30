@@ -20,6 +20,11 @@
   </ul>
 
   <div class="nav-right">
-    <a href="{{ path('app_reservation') }}" class="btn-nav-cta">Réserver</a>
+    {% if app.user %}
+      <span class="nav-user" style="margin-right:1rem;opacity:.85;">{{ app.user.firstName ?: app.user.userIdentifier }}</span>
+      <a href="{{ path('app_logout') }}" class="btn-nav-cta">Déconnexion</a>
+    {% else %}
+      <a href="{{ path('app_login') }}" class="btn-nav-cta">Connexion</a>
+    {% endif %}
   </div>
 </nav>
