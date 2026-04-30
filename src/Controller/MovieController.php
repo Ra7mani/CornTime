@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Movie;
+use App\Repository\GenreRepository;
 use App\Repository\MovieRepository;
 use App\Repository\ShowtimeRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -12,12 +13,14 @@ use Symfony\Component\Routing\Attribute\Route;
 class MovieController extends AbstractController
 {
     #[Route('/films', name: 'app_movie_list')]
-    public function list(MovieRepository $movieRepository): Response
+    public function list(MovieRepository $movieRepository, GenreRepository $genreRepository): Response
     {
         $movies = $movieRepository->findBy([], ['createdAt' => 'DESC']);
+        $genres = $genreRepository->findBy([], ['name' => 'ASC']);
 
         return $this->render('movie/index.html.twig', [
             'movies' => $movies,
+            'genres' => $genres,
         ]);
     }
 

@@ -149,6 +149,11 @@
     
     {# Formulaire de paiement — envoi vers le contrôleur Symfony #}
     <form id="paymentForm" method="POST" action="{{ path('app_reservation_pay') }}" class="payment-form" novalidate>
+      <input type="hidden" name="movieTitle" id="movieTitleField" value="{{ movie.title }}"/>
+      <input type="hidden" name="hallName" id="hallNameField" value="{{ showtime.hall.name }}"/>
+      <input type="hidden" name="showtimeLabel" id="showtimeLabelField" value="{{ showtime.startTime|date('d/m/Y H:i') }}"/>
+      <input type="hidden" name="selectedSeats" id="selectedSeatsField" value=""/>
+      <input type="hidden" name="totalAmount" id="totalAmountField" value="0,00"/>
       <div class="form-group">
         <label for="fullName">Nom complet</label>
         <input type="text" id="fullName" name="fullName" placeholder="Jean Dupont" required autocomplete="name"/>
@@ -205,7 +210,7 @@ const TAKEN_SEATS = new Set([
   'A-2','A-6','A-11','A-12'
 ]);
 let selectedSeats = new Set();
-const PRICE = 12.50;
+const PRICE = {{ showtime.price|number_format(2, '.', '') }};
 
 function buildSeatMap() {
   const map = document.getElementById('seatMap');
@@ -283,8 +288,12 @@ function goToPayment() {
   if (selectedSeats.size === 0) return;
   const count = selectedSeats.size;
   const total = (count * PRICE).toFixed(2);
+  const seatsText = [...selectedSeats].join(', ');
   document.getElementById('paymentInfo').textContent = `${count} place${count > 1 ? 's' : ''} · ${total.replace('.', ',')} €`;
-  document.getElementById('paymentSeats').textContent = [...selectedSeats].join(', ');
+  document.getElementById('paymentSeats').textContent = seatsText;
+  document.getElementById('selectedSeatsField').value = seatsText;
+  document.getElementById('totalAmountField').value = total.replace('.', ',');
+  document.getElementById('showtimeLabelField').value = document.getElementById('selectedTime').textContent;
   document.getElementById('paymentModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }

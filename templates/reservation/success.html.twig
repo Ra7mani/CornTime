@@ -25,6 +25,8 @@
 
 {% block content %}
 
+{% set ticketData = (app.flashes('ticket')|first) %}
+
 <div class="success-overlay">
   <div class="modal-box modal-box--success">
 
@@ -47,8 +49,19 @@
       <div class="ticket-left">
         <img src="{{ asset('assets/images/logo.png') }}" alt="CornTime" style="width:40px;height:40px;object-fit:contain;"/>
         <div>
-          <strong>DUNE: PART TWO</strong>
-          <p>Salle 4 · IMAX</p>
+          <strong>{{ ticketData.movieTitle ?? 'CornTime' }}</strong>
+          <p>
+            {{ ticketData.hallName ?? 'Salle' }}
+            {% if ticketData.showtimeLabel is defined and ticketData.showtimeLabel %}
+              · {{ ticketData.showtimeLabel }}
+            {% endif %}
+          </p>
+          {% if ticketData.seats is defined and ticketData.seats %}
+            <p>Places: {{ ticketData.seats }}</p>
+          {% endif %}
+          {% if ticketData.total is defined and ticketData.total %}
+            <p>Total: {{ ticketData.total }} €</p>
+          {% endif %}
         </div>
       </div>
       <div class="ticket-divider"></div>

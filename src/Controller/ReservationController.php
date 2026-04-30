@@ -45,6 +45,7 @@ class ReservationController extends AbstractController
             'movie' => $movie,
             'showtime' => $showtime,
             'availableSeats' => $availableSeats,
+            'availableSeatCount' => count($availableSeats),
         ]);
     }
 
@@ -57,7 +58,6 @@ class ReservationController extends AbstractController
     #[Route('/reservation/success', name: 'app_reservation_success')]
     public function success(): Response
     {
-        // TODO: créer template success.html.twig
         return $this->render('reservation/success.html.twig');
     }
 
@@ -82,6 +82,14 @@ class ReservationController extends AbstractController
             $this->addFlash('error', 'Veuillez remplir tous les champs.');
             return $this->redirectToRoute('app_reservation');
         }
+
+        $this->addFlash('ticket', [
+            'movieTitle' => (string) $request->request->get('movieTitle', 'Film'),
+            'hallName' => (string) $request->request->get('hallName', 'Salle'),
+            'showtimeLabel' => (string) $request->request->get('showtimeLabel', ''),
+            'seats' => (string) $request->request->get('selectedSeats', ''),
+            'total' => (string) $request->request->get('totalAmount', '0,00'),
+        ]);
 
         // TODO: Brancher sur un vrai service de paiement (Stripe, PayPal, etc.)
         // Pour l'instant : simulation de confirmation

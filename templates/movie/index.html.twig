@@ -17,7 +17,7 @@
   <div class="container filters-inner">
     <div class="filter-group">
       <button class="filter-btn active" data-filter="all">Tous</button>
-      {% for genre in movies|map(movie => movie.genre)|filter(genre => genre) %}
+      {% for genre in genres %}
         <button class="filter-btn" data-filter="{{ genre.slug }}">{{ genre.name }}</button>
       {% endfor %}
     </div>
@@ -28,7 +28,7 @@
   </div>
 </div>
 
-{# FILMS GRID - TODO: brancher Movie entity #}
+{# FILMS GRID #}
 <section class="section section-dark" style="padding-top:2rem;">
   <div class="container">
     <div class="movies-grid movies-grid--catalog" id="moviesGrid">
