@@ -57,10 +57,10 @@
             {% endif %}
           </p>
           {% if ticketData.seats is defined and ticketData.seats %}
-            <p>Places: {{ ticketData.seats }}</p>
+            <p style="font-size:0.8rem;color:#E50914;margin-top:0.3rem;">Sièges: {{ ticketData.seats }}</p>
           {% endif %}
           {% if ticketData.total is defined and ticketData.total %}
-            <p>Total: {{ ticketData.total }} €</p>
+            <p style="font-weight:600;margin-top:0.5rem;">Total: {{ ticketData.total }} €</p>
           {% endif %}
         </div>
       </div>
@@ -76,6 +76,13 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Retour à l'accueil
     </a>
+
+    {% if app.user %}
+      <a href="{{ path('app_my_reservations') }}" class="btn-primary" style="margin-top:0.75rem;margin-left:0.5rem;display:inline-flex;align-items:center;gap:.5rem;background:#4CAF50;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5V5a2 2 0 012-2h16a2 2 0 012 2v2.5M2 7.5h20M2 7.5v10a2 2 0 002 2h16a2 2 0 002-2v-10M8 12h8M8 16h8"/></svg>
+        Voir mes réservations
+      </a>
+    {% endif %}
 
   </div>
 </div>

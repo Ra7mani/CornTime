@@ -147,4 +147,12 @@ class Showtime
 
         return $this;
     }
+
+    public function __toString(): string
+    {
+        $movieTitle = $this->getMovie()?->getTitle() ?? 'Séance';
+        $startTime = $this->startTime?->format('Y-m-d H:i') ?? '';
+
+        return trim($movieTitle . ' - ' . $startTime, ' -');
+    }
 }

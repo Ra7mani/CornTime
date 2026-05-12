@@ -9,8 +9,8 @@
 ════════════════════════════════════════════════ #}
 <section class="hero">
   <div class="hero-cinema-bg">
-    <img src="https://image.tmdb.org/t/p/original/tmU7GeKVzu67d3JRh5nkYrXZivE.jpg"
-         alt="Film Principal" class="hero-bg-img" onerror="this.style.display='none'"/>
+    <img src="{{ heroMovie and heroMovie.bannerUrl ? heroMovie.bannerUrl : 'https://placehold.co/1600x600/1a0000/E50914?text=CORN+TIME' }}"
+         alt="Film Principal" class="hero-bg-img" onerror="this.src='https://placehold.co/1600x600/1a0000/E50914?text=CORN+TIME'"/>
     <div class="hero-vignette"></div>
   </div>
 
@@ -45,9 +45,9 @@
 
     <div class="hero-poster-wrap">
       <div class="hero-poster-card">
-           <img src="{{ heroMovie and heroMovie.posterUrl ? heroMovie.posterUrl : 'https://via.placeholder.com/300x450/1a0000/E50914?text=' ~ (heroMovie ? heroMovie.title|url_encode : 'CORN+TIME') }}"
+           <img src="{{ heroMovie and heroMovie.posterUrl ? heroMovie.posterUrl : 'https://placehold.co/300x450/1a0000/E50914?text=' ~ (heroMovie ? heroMovie.title|url_encode : 'CORN+TIME') }}"
              alt="{{ heroMovie ? heroMovie.title : 'CornTime' }}" class="hero-poster-img"
-             onerror="this.src='https://via.placeholder.com/300x450/1a0000/E50914?text={{ heroMovie ? heroMovie.title|url_encode : 'CORN+TIME' }}'"/>
+             onerror="this.src='https://placehold.co/300x450/1a0000/E50914?text={{ heroMovie ? heroMovie.title|url_encode : 'CORN+TIME' }}'"/>
         <div class="poster-shine"></div>
       </div>
     </div>
@@ -87,9 +87,9 @@
       {% for movie in featuredMovies %}
         <a href="{{ path('app_movie_show', {'id': movie.id}) }}" class="movie-card">
           <div class="card-img-wrap">
-            <img src="{{ movie.posterUrl ?: 'https://via.placeholder.com/220x330/1a0000/E50914?text=' ~ movie.title|url_encode }}"
+            <img src="{{ movie.posterUrl ?: 'https://placehold.co/220x330/1a0000/E50914?text=' ~ movie.title|url_encode }}"
                  alt="{{ movie.title }}" class="card-img"
-                 onerror="this.src='https://via.placeholder.com/220x330/1a0000/E50914?text={{ movie.title|url_encode }}'"/>
+                 onerror="this.src='https://placehold.co/220x330/1a0000/E50914?text={{ movie.title|url_encode }}'"/>
             <div class="card-overlay">
               <div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
               <div class="card-overlay-info">

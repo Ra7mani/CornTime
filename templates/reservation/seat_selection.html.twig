@@ -23,6 +23,12 @@
   </div>
 </div>
 
+{% if showtime.startTime.timestamp < "now"|date('U') %}
+<div style="background:#E50914;color:#fff;text-align:center;padding:1rem 1.5rem;font-weight:600;font-size:1rem;">
+  ⚠️ Cette séance a déjà commencé. Veuillez choisir une autre séance pour réserver.
+</div>
+{% endif %}
+
 {# MAIN RESERVATION LAYOUT #}
 <div class="resa-layout">
 
@@ -30,9 +36,9 @@
   <aside class="film-panel">
     <div class="film-panel-inner">
       <div class="film-poster-wrap">
-        <img src="{{ movie.posterUrl ?: 'https://via.placeholder.com/250x375/1a0000/E50914?text=' ~ movie.title|url_encode }}"
+        <img src="{{ movie.posterUrl ?: 'https://placehold.co/250x375/1a0000/E50914?text=' ~ movie.title|url_encode }}"
              alt="{{ movie.title }}" class="film-poster-img" id="filmPoster"
-             onerror="this.src='https://via.placeholder.com/250x375/1a0000/E50914?text={{ movie.title|url_encode }}'"/>
+             onerror="this.src='https://placehold.co/250x375/1a0000/E50914?text={{ movie.title|url_encode }}'"/>
         <div class="film-poster-shine"></div>
       </div>
 
@@ -95,10 +101,16 @@
           </div>
           <p style="margin-top:.75rem;opacity:.85;">{{ availableSeatCount }} sièges disponibles dans {{ showtime.hall.name }}.</p>
           <div class="selected-seats-tags" id="selectedSeatsDisplay"></div>
+          {% if showtime.startTime.timestamp < "now"|date('U') %}
+          <button class="btn-confirm" id="confirmBtn" disabled style="opacity:0.4;cursor:not-allowed;">
+            Séance déjà commencée
+          </button>
+          {% else %}
           <button class="btn-confirm" id="confirmBtn" onclick="goToPayment()" disabled>
             Confirmer la réservation
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -139,7 +151,7 @@
     <button type="button" class="modal-close" id="paymentModalCloseBtn" onclick="closePayment()">✕</button>
     <h2 class="modal-title">Finaliser la réservation</h2>
     <div class="payment-film-info">
-      <img src="{{ movie.posterUrl ?: 'https://via.placeholder.com/185x278/1a0000/E50914?text=' ~ movie.title|url_encode }}" alt="{{ movie.title }}" class="payment-poster"/>
+      <img src="{{ movie.posterUrl ?: 'https://placehold.co/185x278/1a0000/E50914?text=' ~ movie.title|url_encode }}" alt="{{ movie.title }}" class="payment-poster"/>
       <div>
         <strong>{{ movie.title }}</strong>
         <p id="paymentInfo">0 place · 0,00 €</p>
@@ -149,6 +161,7 @@
     
     {# Formulaire de paiement — envoi vers le contrôleur Symfony #}
     <form id="paymentForm" method="POST" action="{{ path('app_reservation_pay') }}" class="payment-form" novalidate>
+      <input type="hidden" name="showtimeId" value="{{ showtime.id }}"/>
       <input type="hidden" name="movieTitle" id="movieTitleField" value="{{ movie.title }}"/>
       <input type="hidden" name="hallName" id="hallNameField" value="{{ showtime.hall.name }}"/>
       <input type="hidden" name="showtimeLabel" id="showtimeLabelField" value="{{ showtime.startTime|date('d/m/Y H:i') }}"/>
@@ -288,12 +301,28 @@ function goToPayment() {
   if (selectedSeats.size === 0) return;
   const count = selectedSeats.size;
   const total = (count * PRICE).toFixed(2);
-  const seatsText = [...selectedSeats].join(', ');
-  document.getElementById('paymentInfo').textContent = `${count} place${count > 1 ? 's' : ''} · ${total.replace('.', ',')} €`;
-  document.getElementById('paymentSeats').textContent = seatsText;
+  const totalFormatted = total.replace('.', ',');
+  const seatsText = [...selectedSeats].sort().join(', ');
+  
+  // Update display in modal
+  document.getElementById('paymentInfo').textContent = `${count} place${count > 1 ? 's' : ''} · ${totalFormatted} €`;
+  document.getElementById('paymentSeats').textContent = `Sièges : ${seatsText}`;
+  
+  // Update hidden form fields for submission
   document.getElementById('selectedSeatsField').value = seatsText;
-  document.getElementById('totalAmountField').value = total.replace('.', ',');
-  document.getElementById('showtimeLabelField').value = document.getElementById('selectedTime').textContent;
+  document.getElementById('totalAmountField').value = totalFormatted;
+  document.getElementById('movieTitleField').value = '{{ movie.title }}';
+  document.getElementById('hallNameField').value = '{{ showtime.hall.name }}';
+  document.getElementById('showtimeLabelField').value = '{{ showtime.startTime|date('d/m/Y H:i') }}';
+  
+  // Log pour debug
+  console.log('Payment fields updated:', {
+    seats: seatsText,
+    total: totalFormatted,
+    count: count
+  });
+  
+  // Show modal
   document.getElementById('paymentModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -307,6 +336,25 @@ function closePayment() {
 buildSeatMap();
 document.getElementById('paymentModal').addEventListener('click', function(e) {
   if (e.target === this) closePayment();
+});
+
+// Form submission handler to ensure all fields are properly set
+document.getElementById('paymentForm').addEventListener('submit', function(e) {
+  // Ensure all hidden fields are updated before submission
+  if (selectedSeats.size > 0) {
+    const count = selectedSeats.size;
+    const total = (count * PRICE).toFixed(2);
+    const totalFormatted = total.replace('.', ',');
+    const seatsText = [...selectedSeats].sort().join(', ');
+    
+    document.getElementById('selectedSeatsField').value = seatsText;
+    document.getElementById('totalAmountField').value = totalFormatted;
+    
+    console.log('Form submitted with:', {
+      seats: seatsText,
+      total: totalFormatted
+    });
+  }
 });
 </script>
 {% endblock %}

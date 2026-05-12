@@ -35,7 +35,7 @@
       {% for movie in movies %}
         <a href="{{ path('app_movie_show', {'id': movie.id}) }}" class="movie-card" data-genre="{{ movie.genre.slug }}">
           <div class="card-img-wrap">
-            <img src="{{ movie.posterUrl ?: 'https://via.placeholder.com/220x330/1a0000/E50914?text=' ~ movie.title|url_encode }}" alt="{{ movie.title }}" class="card-img" onerror="this.src='https://via.placeholder.com/220x330/1a0000/E50914?text={{ movie.title|url_encode }}'"/>
+            <img src="{{ movie.posterUrl ?: 'https://placehold.co/220x330/1a0000/E50914?text=' ~ movie.title|url_encode }}" alt="{{ movie.title }}" class="card-img" onerror="this.src='https://placehold.co/220x330/1a0000/E50914?text={{ movie.title|url_encode }}'"/>
             <div class="card-overlay"><div class="card-play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="card-overlay-info"><span class="card-genre-tag">{{ movie.genre.name }}{% if movie.badge %} · {{ movie.badge }}{% endif %}</span><div class="card-btn">Détails</div></div></div>
             {% if movie.badge %}<span class="card-badge {% if movie.badge == 'TOP' %}badge-hot{% else %}badge-new{% endif %}">{{ movie.badge }}</span>{% endif %}
           </div>

@@ -12,7 +12,7 @@
 
     <div class="movie-detail-grid" style="display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:2rem;align-items:start;">
       <div>
-        <img src="{{ movie.posterUrl ?: 'https://via.placeholder.com/320x480/1a0000/E50914?text=' ~ movie.title|url_encode }}" alt="{{ movie.title }}" style="width:100%;border-radius:1rem;object-fit:cover;"/>
+        <img src="{{ movie.posterUrl ?: 'https://placehold.co/320x480/1a0000/E50914?text=' ~ movie.title|url_encode }}" alt="{{ movie.title }}" style="width:100%;border-radius:1rem;object-fit:cover;"/>
       </div>
       <div>
         <div class="card-meta-row" style="margin-bottom:1rem;">

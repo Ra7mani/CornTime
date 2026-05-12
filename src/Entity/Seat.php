@@ -121,4 +121,9 @@ class Seat
     {
         return $this->rowLabel . '-' . $this->seatNumber;
     }
+
+    public function __toString(): string
+    {
+        return $this->getLabel();
+    }
 }

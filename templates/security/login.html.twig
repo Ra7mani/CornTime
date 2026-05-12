@@ -3,41 +3,97 @@
 {% block title %}Connexion — CornTime{% endblock %}
 
 {% block content %}
-<section class="section" style="padding-top:4rem;">
-  <div class="container" style="max-width:520px;">
-    <div class="modal-box modal-box--success" style="margin:0 auto;">
-      <div class="section-label"><span class="label-bar"></span>Connexion</div>
-      <h1 class="section-title" style="margin-bottom:1rem;">Accédez à votre compte</h1>
+<section class="auth-section">
+  <div class="auth-container">
+    <!-- Auth Card -->
+    <div class="auth-card">
+      <!-- Header -->
+      <div class="auth-header">
+        <div class="auth-logo">
+          <a href="{{ path('home') }}">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="CornTime" class="logo-img"/>
+            <span class="logo-wordmark">Corn<span class="logo-red">Time</span></span>
+          </a>
+        </div>
+        <div class="auth-title-wrapper">
+          <div class="section-label"><span class="label-bar"></span>Connexion</div>
+          <h1 class="auth-title">Accédez à votre compte</h1>
+          <p class="auth-subtitle">Profitez de l'expérience CornTime complète</p>
+        </div>
+      </div>
 
+      <!-- Error Message -->
       {% if error %}
-        <div class="flash flash-error" style="margin-bottom:1rem;">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        <div class="auth-alert auth-alert--error">
+          <span class="alert-icon">⚠️</span>
+          {{ error.messageKey|trans(error.messageData, 'security') }}
+        </div>
       {% endif %}
 
-      <form method="post" class="payment-form" style="margin-top:1.5rem;">
+      <!-- Success Message -->
+      {% if app.request.query.get('registered') %}
+        <div class="auth-alert auth-alert--success">
+          <span class="alert-icon">✓</span>
+          Compte créé avec succès! Connectez-vous maintenant.
+        </div>
+      {% endif %}
+
+      <!-- Login Form -->
+      <form method="post" class="auth-form">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
+        <!-- Email Field -->
         <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="_username" value="{{ last_username }}" placeholder="test@corntime.fr" required autofocus autocomplete="email">
+          <label for="email">Adresse Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="_username" 
+            value="{{ last_username }}" 
+            placeholder="votre@email.com" 
+            required 
+            autofocus 
+            autocomplete="email"
+          >
         </div>
 
+        <!-- Password Field -->
         <div class="form-group">
           <label for="password">Mot de passe</label>
-          <input type="password" id="password" name="_password" placeholder="••••••••" required autocomplete="current-password">
+          <input 
+            type="password" 
+            id="password" 
+            name="_password" 
+            placeholder="••••••••" 
+            required 
+            autocomplete="current-password"
+          >
         </div>
 
-        <div class="form-group" style="display:flex;align-items:center;gap:.75rem;justify-content:space-between;flex-wrap:wrap;">
-          <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;">
+        <!-- Remember Me & Forgot Password -->
+        <div class="auth-options">
+          <label class="remember-me">
             <input type="checkbox" name="_remember_me">
-            Se souvenir de moi
+            <span>Se souvenir de moi</span>
           </label>
-          <a href="{{ path('app_movie_list') }}" style="color:var(--accent-red);text-decoration:none;">Continuer sans se connecter</a>
+          <a href="{{ path('home') }}" class="forgot-link">Continuer sans se connecter</a>
         </div>
 
-        <button type="submit" class="btn-pay">Se connecter</button>
+        <!-- Submit Button -->
+        <button type="submit" class="auth-btn auth-btn--primary">Se connecter</button>
       </form>
 
-      <p style="margin-top:1.5rem;opacity:.8;">Compte de test: test@corntime.fr / Test1234!</p>
+      <!-- Sign Up Link -->
+      <div class="auth-footer">
+        <p class="auth-footer-text">Pas encore de compte? <a href="{{ path('app_register') }}" class="auth-link">Créez-en un</a></p>
+      </div>
+    </div>
+
+    <!-- Side Decoration -->
+    <div class="auth-decoration">
+      <div class="decoration-box decoration-1"></div>
+      <div class="decoration-box decoration-2"></div>
+      <div class="decoration-box decoration-3"></div>
     </div>
   </div>
 </section>

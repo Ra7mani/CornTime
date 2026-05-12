@@ -7,7 +7,6 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ReservationRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-#[ORM\Table(uniqueConstraints: [new ORM\UniqueConstraint(name: 'uniq_reservation_booking_code', columns: ['booking_code'])])]
 class Reservation
 {
     #[ORM\Id]
@@ -15,7 +14,7 @@ class Reservation
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 20, unique: true)]
+    #[ORM\Column(length: 20)]
     private ?string $bookingCode = null;
 
     #[ORM\Column(length: 20, options: ['default' => 'confirmed'])]

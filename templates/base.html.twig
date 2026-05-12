@@ -11,6 +11,7 @@
   {# CSS Styles #}
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/corntime-fixes.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/auth.css') }}">
   {% block extra_css %}{% endblock %}
   
   {# Google Fonts #}
@@ -26,8 +27,10 @@
   {# MAIN CONTENT #}
   {% block content %}{% endblock %}
 
-  {# FOOTER #}
-  {% include 'partials/_footer.html.twig' %}
+  {# FOOTER — Hidden on login/register pages #}
+  {% if app.request.attributes.get('_route') not in ['app_login', 'app_register'] %}
+    {% include 'partials/_footer.html.twig' %}
+  {% endif %}
 
   {# SCRIPTS #}
   <script src="{{ asset('assets/js/corntime-modal.js') }}"></script>

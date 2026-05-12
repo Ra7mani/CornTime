@@ -104,14 +104,14 @@ class AppFixtures extends Fixture
                 'synopsis' => 'Un groupe de colonisateurs doit combattre un alien mortel.',
             ],
             [
-                'title' => 'Joker 2',
-                'slug' => 'joker-2',
-                'genre' => 'thriller',
-                'duration' => 138,
-                'rating' => 5.4,
-                'badge' => null,
+                'title' => 'Saving Bikini Bottom',
+                'slug' => 'saving-bikini-bottom',
+                'genre' => 'comedie',
+                'duration' => 91,
+                'rating' => 7.4,
+                'badge' => 'NOUVEAU',
                 'isFeatured' => false,
-                'synopsis' => 'Arthur Fleck continue son ascension chaotique dans Gotham.',
+                'synopsis' => 'SpongeBob et ses amis doivent sauver Bikini Bottom d\'une menace imminente.',
             ],
             [
                 'title' => 'Interstellar',
@@ -145,6 +145,32 @@ class AppFixtures extends Fixture
             ],
         ];
 
+        $posterUrls = [
+            'dune-part-two'      => '/proxy/image/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X',
+            'oppenheimer'        => '/proxy/image/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua',
+            'gladiator-ii'       => '/proxy/image/w500/2cxhvwyEwRlysAmRH4iodkvo0z5',
+            'wicked'             => 'https://img.leboncoin.fr/api/v1/lbcpb1/images/5b/c5/36/5bc536e33f4e5417218402da054640eb2b3c47e6.jpg?rule=ad-large',
+            'the-batman'         => '/proxy/image/w500/b0PlSFdDwbyK0cf5RxwDpaOJQvQ',
+            'alien-romulus'      => '/proxy/image/w500/b33nnKl1GSFbao4l3fZDDqsMx0F',
+            'saving-bikini-bottom' => '/proxy/image/w500/30YnfZdMNIV7noWLdvmcJS0cbnQ',
+            'interstellar'       => '/proxy/image/w500/gEU2QniE6E77NI6lCU6MxlNBvIx',
+            'avatar-2'           => '/proxy/image/w500/t6HIqrRAclMCA60NsSmeqe9RmNV',
+            'mission-impossible' => '/proxy/image/w500/NNxYkU70HPurnNCSiCjYAmacwm',
+        ];
+
+        $bannerUrls = [
+            'dune-part-two'      => '/proxy/image/original/tmU7GeKVzu67d3JRh5nkYrXZivE',
+            'oppenheimer'        => '/proxy/image/original/rLb2cwF3Pazuxaj0sRXQ037tGI1',
+            'gladiator-ii'       => '/proxy/image/original/euYIwmwkmz95mnXvuf8TYOTOfFQ',
+            'wicked'             => '/proxy/image/original/9IfCLNFGBKe5N7RoAiNBbPasEh0',
+            'the-batman'         => '/proxy/image/original/5P8SmMzSNYikXpxil6BYzJ16611',
+            'alien-romulus'      => '/proxy/image/original/9SSEUrSqhljBMzRe4aBTh17LVSQ',
+            'saving-bikini-bottom' => '/proxy/image/original/avedvodAZUcwqevBfm8p4G2NziQ',
+            'interstellar'       => '/proxy/image/original/xJHokMbljvjADYdit5fK5VQsXEG',
+            'avatar-2'           => '/proxy/image/original/s16H6tpK2utvwpapmrhImagemg58N',
+            'mission-impossible' => '/proxy/image/original/4HWAQu28e2yaWrtupFPGFkdNU7V',
+        ];
+
         $movies = [];
         foreach ($moviesData as $data) {
             $movie = new Movie();
@@ -156,8 +182,8 @@ class AppFixtures extends Fixture
             $movie->setBadge($data['badge']);
             $movie->setIsFeatured($data['isFeatured']);
             $movie->setSynopsis($data['synopsis']);
-            $movie->setPosterUrl('https://via.placeholder.com/220x330?text=' . urlencode($data['title']));
-            $movie->setBannerUrl('https://via.placeholder.com/1920x800?text=' . urlencode($data['title']));
+            $movie->setPosterUrl($posterUrls[$data['slug']] ?? 'https://placehold.co/220x330/1a0000/E50914?text=' . urlencode($data['title']));
+            $movie->setBannerUrl($bannerUrls[$data['slug']] ?? 'https://placehold.co/1920x800/1a0000/E50914?text=' . urlencode($data['title']));
             $movie->setReleaseDate(new \DateTime('2024-01-01'));
             $movies[$data['slug']] = $movie;
             $manager->persist($movie);
@@ -248,6 +274,20 @@ class AppFixtures extends Fixture
         $manager->flush();
 
         // ════════════════════════════════════════════════
+        // USER ADMIN
+        // ════════════════════════════════════════════════
+        $hasher = new NativePasswordHasher();
+
+        $adminUser = new User();
+        $adminUser->setEmail('admin@corntime.fr');
+        $adminUser->setFirstName('Admin');
+        $adminUser->setLastName('CornTime');
+        $adminUser->setRoles(['ROLE_ADMIN']);
+        $adminUser->setPassword($hasher->hash('admin'));
+        $adminUser->setPhone('+33 6 00 00 00 00');
+        $manager->persist($adminUser);
+
+        // ════════════════════════════════════════════════
         // USER TEST
         // ════════════════════════════════════════════════
         $user = new User();
@@ -255,7 +295,6 @@ class AppFixtures extends Fixture
         $user->setFirstName('Jean');
         $user->setLastName('Dupont');
         $user->setRoles(['ROLE_USER']);
-        $hasher = new NativePasswordHasher();
         $hashedPassword = $hasher->hash('Test1234!');
         $user->setPassword($hashedPassword);
         $user->setPhone('+33 6 12 34 56 78');

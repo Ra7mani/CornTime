@@ -1,0 +1,135 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte — CornTime{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-container">
+    <!-- Auth Card -->
+    <div class="auth-card">
+      <!-- Header -->
+      <div class="auth-header">
+        <div class="auth-logo">
+          <a href="{{ path('home') }}">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="CornTime" class="logo-img"/>
+            <span class="logo-wordmark">Corn<span class="logo-red">Time</span></span>
+          </a>
+        </div>
+        <div class="auth-title-wrapper">
+          <div class="section-label"><span class="label-bar"></span>Inscription</div>
+          <h1 class="auth-title">Créez votre compte</h1>
+          <p class="auth-subtitle">Rejoignez CornTime et profitez de vos films préférés</p>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      {% if error %}
+        <div class="auth-alert auth-alert--error">
+          <span class="alert-icon">⚠️</span>
+          {{ error }}
+        </div>
+      {% endif %}
+
+      <!-- Registration Form -->
+      <form method="post" class="auth-form">
+        <!-- Name Row -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">Prénom</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Jean" required autofocus>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Nom</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Dupont" required>
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email">Adresse Email</label>
+          <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+        </div>
+
+        <!-- Phone Field -->
+        <div class="form-group">
+          <label for="phone">Téléphone (optionnel)</label>
+          <input type="tel" id="phone" name="phone" placeholder="+216 91 234 567">
+        </div>
+
+        <!-- Password Fields -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required>
+            <small class="form-hint">Minimum 8 caractères</small>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirmer mot de passe</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <!-- Password Requirements -->
+        <div class="password-requirements">
+          <p class="req-title">Votre mot de passe doit contenir:</p>
+          <ul class="req-list">
+            <li id="req-length" class="req-item">Au moins 8 caractères</li>
+            <li id="req-match" class="req-item">Correspond à la confirmation</li>
+          </ul>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="auth-btn auth-btn--primary">Créer mon compte</button>
+      </form>
+
+      <!-- Login Link -->
+      <div class="auth-footer">
+        <p class="auth-footer-text">Vous avez déjà un compte? <a href="{{ path('app_login') }}" class="auth-link">Se connecter</a></p>
+      </div>
+    </div>
+
+    <!-- Side Decoration -->
+    <div class="auth-decoration">
+      <div class="decoration-box decoration-1"></div>
+      <div class="decoration-box decoration-2"></div>
+      <div class="decoration-box decoration-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Password validation script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const password = document.getElementById('password');
+  const confirmPassword = document.getElementById('confirmPassword');
+  const reqLength = document.getElementById('req-length');
+  const reqMatch = document.getElementById('req-match');
+
+  function updateRequirements() {
+    // Check length
+    if (password.value.length >= 8) {
+      reqLength.classList.add('req-item--valid');
+      reqLength.classList.remove('req-item--invalid');
+    } else {
+      reqLength.classList.remove('req-item--valid');
+      reqLength.classList.add('req-item--invalid');
+    }
+
+    // Check match
+    if (password.value && confirmPassword.value && password.value === confirmPassword.value) {
+      reqMatch.classList.add('req-item--valid');
+      reqMatch.classList.remove('req-item--invalid');
+    } else if (confirmPassword.value) {
+      reqMatch.classList.remove('req-item--valid');
+      reqMatch.classList.add('req-item--invalid');
+    } else {
+      reqMatch.classList.remove('req-item--valid');
+      reqMatch.classList.remove('req-item--invalid');
+    }
+  }
+
+  password.addEventListener('input', updateRequirements);
+  confirmPassword.addEventListener('input', updateRequirements);
+});
+</script>
+{% endblock %}
